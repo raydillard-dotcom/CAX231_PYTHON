@@ -1,7 +1,6 @@
 
 from random import randrange
 
-
 def display_board(board):
     """Accepts the board's current status and prints it out to the console."""
     print("+-------+-------+-------+")
@@ -10,7 +9,6 @@ def display_board(board):
         print(f"|   {board[row][0]}   |   {board[row][1]}   |   {board[row][2]}   |")
         print("|       |       |       |")
         print("+-------+-------+-------+")
-
 
 def enter_move(board):
     """Asks the user for their move, checks input validity, and updates the board."""
@@ -21,7 +19,7 @@ def enter_move(board):
                 print("Bad move: enter a number from 1 to 9.")
                 continue
 
-            # Map 1-9 to 3x3 grid coordinates (row, col)
+            #Map 1-9 to 3x3 grid coordinates (row, col)
             row = (move - 1) // 3
             col = (move - 1) % 3
 
@@ -34,7 +32,6 @@ def enter_move(board):
         except ValueError:
             print("Invalid input: please enter an integer between 1 and 9.")
 
-
 def make_list_of_free_fields(board):
     """Browses the board and builds a list of tuples representing free squares (row, col)."""
     free_fields = []
@@ -43,7 +40,6 @@ def make_list_of_free_fields(board):
             if isinstance(board[row][col], int):
                 free_fields.append((row, col))
     return free_fields
-
 
 def victory_for(board, sign):
     """Analyzes the board status to check if the given sign ('X' or 'O') has won."""
@@ -62,7 +58,6 @@ def victory_for(board, sign):
 
     return False
 
-
 def draw_move(board):
     """Selects a random free field for the computer's move and updates the board."""
     free_fields = make_list_of_free_fields(board)
@@ -70,8 +65,7 @@ def draw_move(board):
         index = randrange(len(free_fields))
         row, col = free_fields[index]
         board[row][col] = 'X'
-
-
+  
 def main():
     # Initialize the board with numbers 1 through 9
     board = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]

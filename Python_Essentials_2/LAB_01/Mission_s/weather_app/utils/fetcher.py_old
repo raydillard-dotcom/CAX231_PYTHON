@@ -1,0 +1,7 @@
+
+from Python_Essentisals_2.LAB_01.weather_app.formatter import format_temp
+from utils import fetcher
+
+print("--- WEATHER DASHBOARD ---")
+raw_temp = fetcher.get_weather()
+print(f"Current Temperature: {format_temp(raw_temp)}")
